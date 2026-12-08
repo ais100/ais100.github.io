@@ -4,16 +4,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — FARIS</title>
+  <title>Faris Amin — Full-Stack Developer (Angular, Node.js, IoT) · Jakarta</title>
+  <meta name="description"
+    content="Faris Amin is a full-stack developer in Jakarta with 20+ years across web, ERP and hospital systems — Angular and Node.js applications for startups, government and enterprise, plus IoT integrations." />
+  <meta name="author" content="Faris Amin" />
+  <meta name="theme-color" content="#030712" />
+  <link rel="canonical" href="https://ais100.github.io/" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Faris Amin" />
+  <meta property="og:title" content="Faris Amin — Full-Stack Developer (Angular, Node.js, IoT)" />
+  <meta property="og:description"
+    content="20+ years across web, ERP and hospital systems — Angular frontends, Node.js services and IoT integrations for startups, government and enterprise." />
+  <meta property="og:url" content="https://ais100.github.io/" />
+  <meta property="og:image" content="https://ais100.github.io/image/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Faris Amin — Full-Stack Developer, Angular · Node.js · IoT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faris Amin — Full-Stack Developer" />
+  <meta name="twitter:description"
+    content="Angular · Node.js · IoT — 20+ years across web, ERP and hospital systems." />
+  <meta name="twitter:image" content="https://ais100.github.io/image/og-cover.png" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030712'/%3E%3Ctext x='32' y='46' font-family='monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%2300f5ff'%3EF%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <!-- AOS Animation -->
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
 
   <style>
     :root {
@@ -23,7 +53,7 @@
       --accent2: #7c3aed;
       --accent3: #f59e0b;
       --text: #e2e8f0;
-      --muted: #64748b;
+      --muted: #7d8ba3;
       --card-bg: rgba(10, 15, 40, 0.85);
       --border: rgba(0, 245, 255, 0.15);
       --glow: 0 0 20px rgba(0, 245, 255, 0.3);
@@ -91,6 +121,39 @@
     .nav-links {
       display: flex;
       gap: 2rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 36px;
+      padding: 0 8px;
+      background: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
     }
 
     .nav-links a {
@@ -260,7 +323,7 @@
       animation: bounce 2s infinite;
     }
 
-    .scroll-hint i {
+    .scroll-hint .icon {
       color: var(--accent);
       font-size: 1rem;
     }
@@ -270,6 +333,11 @@
       position: relative;
       z-index: 1;
       padding: 6rem 2rem;
+      scroll-margin-top: 84px;
+    }
+
+    .section-title {
+      scroll-margin-top: 100px;
     }
 
     .section-header {
@@ -278,8 +346,8 @@
     }
 
     .section-tag {
-      font-size: 0.7rem;
-      letter-spacing: 5px;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
       color: var(--accent);
       text-transform: uppercase;
       margin-bottom: 0.5rem;
@@ -338,21 +406,48 @@
     }
 
     /* ── Projects ── */
-    #projects {
-      max-width: 1300px;
-      margin: 0 auto;
-    }
-
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
       gap: 1.5rem;
     }
 
+    #more-projects {
+      display: none;
+      margin-top: 1.5rem;
+    }
+
+    #more-projects.open {
+      display: block;
+    }
+
+    .more-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .more-toggle {
+      background: none;
+      cursor: pointer;
+    }
+
+    .more-toggle .icon {
+      margin-left: 0.5em;
+      margin-right: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .more-toggle[aria-expanded="true"] .icon {
+      transform: rotate(180deg);
+    }
+
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
       position: relative;
       transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
       cursor: pointer;
@@ -383,47 +478,36 @@
 
     .card-img-wrap {
       position: relative;
-      height: 200px;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
+      background: var(--bg2);
     }
 
     .card-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       transition: transform 0.6s ease, filter 0.4s ease;
-      filter: brightness(0.7) saturate(0.8);
+      filter: brightness(0.96) saturate(1);
     }
 
     .project-card:hover .card-img-wrap img {
-      transform: scale(1.06);
-      filter: brightness(0.5) saturate(0.5);
+      transform: scale(1.04);
+      filter: brightness(1.05) saturate(1.05);
     }
 
     .card-img-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(3, 7, 18, 0.95) 20%, transparent 80%);
-    }
-
-    .card-img-num {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      font-family: 'Orbitron', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      color: var(--accent);
-      background: rgba(0, 0, 0, 0.6);
-      padding: 0.2rem 0.5rem;
-      border: 1px solid var(--border);
+      background: linear-gradient(to top, rgba(3, 7, 18, 0.9) 0%, transparent 45%);
     }
 
     .card-live-badge {
       position: absolute;
       top: 1rem;
       left: 1rem;
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #0a0f1e;
@@ -432,8 +516,18 @@
       font-weight: 700;
     }
 
+    .card-live-badge--muted {
+      color: var(--text);
+      background: rgba(3, 7, 18, 0.85);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
     .card-body {
       padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-title {
@@ -478,6 +572,7 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 1rem;
+      margin-top: auto;
       border-top: 1px solid var(--border);
     }
 
@@ -528,13 +623,19 @@
       padding: 2rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
       backdrop-filter: blur(8px);
     }
 
     .modal-overlay.open {
       opacity: 1;
       pointer-events: all;
+      visibility: visible;
+    }
+
+    .modal:focus {
+      outline: none;
     }
 
     .modal {
@@ -636,6 +737,300 @@
       margin-bottom: 1.5rem;
     }
 
+    /* ── Experience timeline ── */
+    #experience {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .experience-lead {
+      max-width: 680px;
+      margin: -2rem auto 3.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .timeline {
+      list-style: none;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      width: 1px;
+      background: linear-gradient(180deg, var(--accent), rgba(124, 58, 237, 0.5) 55%, transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.6rem 2rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 9px;
+      height: 9px;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+    }
+
+    .timeline-item--current::before {
+      background: var(--accent);
+    }
+
+    .timeline-period {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      margin-left: 0.6rem;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0a0f1e;
+      background: var(--accent);
+      padding: 0.1rem 0.45rem;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
+    .timeline-role {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.45rem;
+    }
+
+    .timeline-org {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .timeline-org strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .timeline-note {
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .beyond {
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .beyond-title {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .beyond-item {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .beyond-sector {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent3);
+      margin-bottom: 0.35rem;
+    }
+
+    .beyond-org {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .beyond-role {
+      margin-top: 0.2rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .beyond-industries {
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .beyond-industries span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .timeline-projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.95rem;
+    }
+
+    .timeline-project {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .timeline-project:hover,
+    .timeline-project:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .experience-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ── Case studies ── */
+    #case-studies {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .case-study {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-study + .case-study {
+      margin-top: 1.5rem;
+    }
+
+    .case-study::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+    }
+
+    .case-study-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .case-study-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+    }
+
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .case-study-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.95);
+      margin-bottom: 0.4rem;
+    }
+
+    .case-study-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .case-study-foot {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: rgba(10, 15, 40, 0.4);
+    }
+
+    .contact-lead {
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* ── Footer ── */
     footer {
       position: relative;
@@ -659,6 +1054,84 @@
       font-size: 0.8rem;
       color: var(--muted);
       letter-spacing: 1px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── Icons (inline sprite) ── */
+    .icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: -0.14em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .btn-primary .icon {
+      margin-right: 0.45em;
+    }
+
+    .card-link .icon,
+    .card-detail-btn .icon {
+      margin-left: 0.35em;
+    }
+
+    /* ── Scroll reveal (replaces AOS) ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Focus visibility ── */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* ── Keyframes ── */
@@ -736,27 +1209,137 @@
 
     /* ── Responsive ── */
 
-    @media (max-width: 700px) {
-      .about-grid {
-        grid-template-columns: 1fr !important;
+    @media (max-width: 1100px) {
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+        letter-spacing: 1.5px;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 900px) {
+      .case-study-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+    }
+
+    @media (max-width: 760px) {
       nav {
-        padding: 1rem 1.2rem;
+        padding: 0.9rem 1.2rem;
+      }
+
+      .nav-logo {
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+
+      .nav-toggle {
+        display: flex;
       }
 
       .nav-links {
-        gap: 1rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.25rem 1.2rem 0.75rem;
+        background: #030712;
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height 0.3s ease, opacity 0.2s ease, visibility 0.2s;
+      }
+
+      .nav-links.open {
+        max-height: 340px;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-links a {
+        padding: 0.85rem 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+
+      section {
+        padding: 5rem 1.4rem;
+        scroll-margin-top: 70px;
+      }
+
+      .hero-eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        gap: 2rem;
       }
 
       .projects-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-stats {
-        gap: 2rem;
+      .about-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+
+      .case-study {
+        padding: 1.4rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .modal-overlay {
+        padding: 1rem;
+      }
+
+      .modal-img {
+        height: 180px;
+      }
+
+      .contact-actions .btn-primary {
+        font-size: 0.78rem;
+        padding: 0.65rem 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      #bg-canvas {
+        display: none;
+      }
+
+      .scroll-hint {
+        display: none;
       }
     }
   </style>
@@ -764,17 +1347,77 @@
 
 <body>
 
+  <!-- Inline icon sprite (replaces the Font Awesome webfont) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24">
+      <path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0z" />
+      <path d="M22 10v6" />
+      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
+    </symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24">
+      <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      <rect width="20" height="14" x="2" y="6" rx="2" />
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </symbol>
+  </svg>
+
   <!-- Animated grid canvas -->
   <canvas id="bg-canvas"></canvas>
 
   <!-- Navbar -->
   <nav>
     <div class="nav-logo">F<span>.</span>A<span>.</span>R<span>.</span>I<span>.</span>S</div>
-    <div class="nav-links">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu"
+      aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="#hero">Home</a>
-      <a href="#skills">Skills</a>
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -790,9 +1433,9 @@
     </p>
     <div class="hero-cta">
       <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="https://github.com/ais100" target="_blank" class="btn-primary"
+      <a href="https://github.com/ais100" target="_blank" rel="noopener noreferrer" class="btn-primary"
         style="border-color:var(--accent2);color:var(--accent2);">
-        <i class="fab fa-github"></i>&nbsp; GitHub
+        <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub
       </a>
     </div>
     <div class="hero-stats">
@@ -801,7 +1444,7 @@
         <div class="stat-label">Projects</div>
       </div>
       <div class="stat">
-        <div class="stat-number" id="count-years">8+</div>
+        <div class="stat-number" id="count-years">20+</div>
         <div class="stat-label">Years Exp.</div>
       </div>
       <div class="stat">
@@ -809,7 +1452,7 @@
         <div class="stat-label">Technologies</div>
       </div>
     </div>
-    <div class="scroll-hint"><i class="fas fa-chevron-down"></i> Scroll</div>
+    <div class="scroll-hint"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg> Scroll</div>
   </section>
 
   <!-- Skills -->
@@ -817,21 +1460,21 @@
   <!-- About -->
   <section id="about" style="background: rgba(10,15,40,0.4);">
     <div style="max-width:1000px;margin:0 auto;">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header reveal">
         <p class="section-tag">// about me</p>
         <h2 class="section-title">Who <span>I Am</span></h2>
         <div class="section-line"></div>
       </div>
-      <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;"
-        data-aos="fade-up" data-aos-delay="100">
+      <div class="about-grid reveal"
+        style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;transition-delay:100ms">
 
         <!-- Left: Bio -->
         <div>
           <p style="font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem;">
             I'm a <span style="color:var(--text);font-weight:600;">full-stack developer</span> based in Jakarta,
             Indonesia,
-            with over 8 years of experience building web applications and digital systems across
-            startups, government agencies, and enterprise clients.
+            with over 20 years of experience building web, ERP and hospital systems across startups,
+            government agencies, and enterprise clients.
           </p>
           <p style="font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem;">
             My work spans frontend-heavy applications in <span
@@ -846,12 +1489,17 @@
           </p>
 
           <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
-            <a href="https://github.com/ais100" target="_blank" class="btn-primary" style="font-size:0.78rem;">
-              <i class="fab fa-github"></i>&nbsp; GitHub
+            <a href="https://github.com/ais100" target="_blank" rel="noopener noreferrer" class="btn-primary"
+              style="font-size:0.78rem;">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub
             </a>
-            <a href="mailto:" class="btn-primary"
-              style="border-color:var(--accent2);color:var(--accent2);font-size:0.78rem;">
-              <i class="fas fa-envelope"></i>&nbsp; Contact Me
+            <a href="https://www.linkedin.com/in/farisamin/" target="_blank" rel="noopener noreferrer"
+              class="btn-primary" style="border-color:var(--accent3);color:var(--accent3);font-size:0.78rem;">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn
+            </a>
+            <a href="mailto:faris.amin@gmail.com?subject=Project%20enquiry" class="btn-primary"
+              style="border-color:var(--accent2);color:var(--accent2);font-size:0.78rem;text-transform:none;letter-spacing:0.5px;">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>faris.amin@gmail.com
             </a>
           </div>
         </div>
@@ -866,8 +1514,8 @@
               style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));">
             </div>
             <p
-              style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
-              <i class="fas fa-graduation-cap" style="margin-right:0.4rem;"></i>Education
+              style="font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
+              <svg class="icon" style="margin-right:0.4rem" aria-hidden="true"><use href="#i-graduation" /></svg>Education
             </p>
             <p style="font-size:1rem;font-weight:700;color:var(--text);font-family:'Orbitron',monospace;">Bachelor of
               Computer Science</p>
@@ -881,8 +1529,8 @@
               style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent2),var(--accent3));">
             </div>
             <p
-              style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
-              <i class="fas fa-map-marker-alt" style="margin-right:0.4rem;"></i>Location
+              style="font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
+              <svg class="icon" style="margin-right:0.4rem" aria-hidden="true"><use href="#i-pin" /></svg>Location
             </p>
             <p style="font-size:1rem;font-weight:700;color:var(--text);">Jakarta, Indonesia</p>
             <p style="font-size:0.9rem;color:var(--muted);margin-top:0.2rem;">Open to remote collaboration</p>
@@ -895,8 +1543,8 @@
               style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent3),var(--accent));">
             </div>
             <p
-              style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
-              <i class="fas fa-code" style="margin-right:0.4rem;"></i>Specialization
+              style="font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
+              <svg class="icon" style="margin-right:0.4rem" aria-hidden="true"><use href="#i-code" /></svg>Specialization
             </p>
             <p style="font-size:1rem;font-weight:700;color:var(--text);">Full-Stack Web Development</p>
             <p style="font-size:0.9rem;color:var(--muted);margin-top:0.2rem;">Angular · Node.js · IoT Systems</p>
@@ -909,11 +1557,11 @@
               style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent3));">
             </div>
             <p
-              style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
-              <i class="fas fa-briefcase" style="margin-right:0.4rem;"></i>Experience
+              style="font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">
+              <svg class="icon" style="margin-right:0.4rem" aria-hidden="true"><use href="#i-briefcase" /></svg>Experience
             </p>
-            <p style="font-size:1rem;font-weight:700;color:var(--text);">8+ Years</p>
-            <p style="font-size:0.9rem;color:var(--muted);margin-top:0.2rem;">Startups · Enterprise · Government</p>
+            <p style="font-size:1rem;font-weight:700;color:var(--text);">20+ Years</p>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:0.2rem;">Web, ERP and hospital systems</p>
           </div>
 
         </div>
@@ -923,41 +1571,228 @@
 
   <!-- Skills -->
   <section id="skills">
-    <div class="section-header" data-aos="fade-up">
+    <div class="section-header reveal">
       <p class="section-tag">// capabilities</p>
       <h2 class="section-title">Tech <span>Stack</span></h2>
       <div class="section-line"></div>
     </div>
-    <div class="skills-grid" id="skills-grid" data-aos="fade-up" data-aos-delay="100"></div>
+    <div class="skills-grid reveal" id="skills-grid" style="transition-delay:100ms"></div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <p class="section-tag">// track record</p>
+      <h2 class="section-title">Where I've <span>Worked</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="experience-lead reveal">
+      Two decades across web, ERP and hospital systems — from hand-built sites and Joomla/WordPress through
+      Angular 2 to Angular 19, for startups, government and enterprise.
+    </p>
+
+    <ol class="timeline">
+      <li class="timeline-item timeline-item--current reveal">
+        <p class="timeline-period">2025 — present <span class="timeline-badge">Current</span></p>
+        <h3 class="timeline-role">Full-Stack Developer</h3>
+        <p class="timeline-org"><strong>Hubexo</strong> · Full-time</p>
+      </li>
+
+      <li class="timeline-item reveal">
+        <p class="timeline-period">2024 — 2025</p>
+        <h3 class="timeline-role">Full-Stack Developer</h3>
+        <p class="timeline-org"><strong>Franchise One</strong> · Jakarta</p>
+        <div class="timeline-projects">
+          <button class="timeline-project" type="button" data-project="Franchise One">Franchise One</button>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <p class="timeline-period">2019 — 2023</p>
+        <h3 class="timeline-role">Full-Stack Developer</h3>
+        <p class="timeline-org"><strong>AturToko</strong> · Jakarta</p>
+        <div class="timeline-projects">
+          <button class="timeline-project" type="button" data-project="AturToko.id">AturToko.id</button>
+          <button class="timeline-project" type="button" data-project="OmniPos">OmniPos</button>
+          <button class="timeline-project" type="button" data-project="AYO SRC">AYO SRC</button>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <p class="timeline-period">2006 — 2019</p>
+        <h3 class="timeline-role">Full-Stack Developer</h3>
+        <p class="timeline-org"><strong>Birumerah Technology</strong></p>
+        <p class="timeline-note">Custom websites first, then Joomla and WordPress, then Angular and Node.js client
+          systems.</p>
+        <div class="timeline-projects">
+          <button class="timeline-project" type="button" data-project="JTravl">JTravl</button>
+          <button class="timeline-project" type="button" data-project="Mentimun">Mentimun</button>
+          <button class="timeline-project" type="button" data-project="Pajak Mobile Pemprov DKI">Pajak Mobile</button>
+          <button class="timeline-project" type="button" data-project="Delikatessa">Delikatessa</button>
+        </div>
+      </li>
+
+      <li class="timeline-item reveal">
+        <p class="timeline-period">Freelance · client work</p>
+        <h3 class="timeline-role">Full-Stack Developer</h3>
+        <p class="timeline-org">Independent engagements</p>
+        <div class="timeline-projects">
+          <button class="timeline-project" type="button" data-project="CISV Indonesia">CISV Indonesia</button>
+          <button class="timeline-project" type="button" data-project="PT SBI">PT SBI</button>
+          <button class="timeline-project" type="button" data-project="SIPERAB">SIPERAB</button>
+          <button class="timeline-project" type="button" data-project="Darlin Shop of Singapore">Darlin Shop</button>
+          <button class="timeline-project" type="button" data-project="Ummah Maternal">Ummah Maternal</button>
+          <button class="timeline-project" type="button" data-project="Auto Coin Trade">Auto Coin Trade</button>
+          <button class="timeline-project" type="button" data-project="Forsumen File Server">Forsumen</button>
+        </div>
+      </li>
+    </ol>
+
+    <div class="beyond reveal">
+      <p class="beyond-title">// also delivered</p>
+      <div class="beyond-grid">
+        <div class="beyond-item">
+          <p class="beyond-sector">Insurance</p>
+          <p class="beyond-org">IMCare</p>
+          <p class="beyond-role">System Analyst at an insurance TPA</p>
+        </div>
+        <div class="beyond-item">
+          <p class="beyond-sector">Manufacturing</p>
+          <p class="beyond-org">PT Jeil Fajar Indonesia</p>
+          <p class="beyond-role">ERP System Analyst &amp; Implementor · iDempiere</p>
+        </div>
+        <div class="beyond-item">
+          <p class="beyond-sector">Manufacturing</p>
+          <p class="beyond-org">PT Plasticolor Eka Perkasa</p>
+          <p class="beyond-role">ERP implementation · Epicor iScala</p>
+        </div>
+        <div class="beyond-item">
+          <p class="beyond-sector">Healthcare</p>
+          <p class="beyond-org">Persahabatan Hospital</p>
+          <p class="beyond-role">Networking system implementation</p>
+        </div>
+        <div class="beyond-item">
+          <p class="beyond-sector">Healthcare</p>
+          <p class="beyond-org">Al-Fauzan Hospital</p>
+          <p class="beyond-role">SIMRS management · hospital information system</p>
+        </div>
+      </div>
+      <p class="beyond-industries"><span>Industries:</span> healthcare · insurance · manufacturing · e-commerce ·
+        government · education · travel · fintech</p>
+    </div>
+
+    <p class="experience-note">Employment history and references available on request.</p>
   </section>
 
   <!-- Projects -->
-  <section>
+  <section id="projects">
     <div style="max-width:1300px;margin:0 auto;">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header reveal">
         <p class="section-tag">// portfolio</p>
-        <h2 class="section-title" id="projects">Featured <span>Projects</span></h2>
+        <h2 class="section-title">Featured <span>Projects</span></h2>
         <div class="section-line"></div>
       </div>
+
+      <noscript>
+        <div style="border:1px solid var(--border);padding:1.5rem;background:var(--card-bg);margin-bottom:1.5rem;">
+          <p style="color:var(--text);font-weight:700;margin-bottom:0.5rem;">Selected projects</p>
+          <p style="color:var(--muted);line-height:1.8;">
+            CISV Indonesia · Franchise One · PT SBI · Forsumen File Server · SIPERAB · Darlin Shop of Singapore ·
+            Ummah Maternal · Auto Coin Trade · AturToko.id · OmniPos · AYO SRC · Delikatessa · Pajak Mobile Pemprov
+            DKI · Mentimun · JTravl
+          </p>
+          <p style="color:var(--muted);margin-top:0.6rem;">
+            Full details: <a href="projects.json" style="color:var(--accent);">projects.json</a>.
+          </p>
+        </div>
+      </noscript>
+
       <div class="projects-grid" id="projects-grid"></div>
+
+      <div id="more-projects">
+        <div class="projects-grid" id="more-projects-grid"></div>
+      </div>
+
+      <div class="more-toggle-wrap">
+        <button class="btn-primary more-toggle" id="more-toggle" type="button" aria-expanded="false"
+          aria-controls="more-projects">
+          <span class="more-toggle-label">Show 9 more projects</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies -->
+  <section id="case-studies">
+    <div class="section-header reveal">
+      <p class="section-tag">// in depth</p>
+      <h2 class="section-title">Case <span>Studies</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div id="case-studies-list"></div>
+
+    <noscript>
+      <p class="case-study-text">Case studies are loaded from
+        <a href="case-studies.json" style="color:var(--accent);">case-studies.json</a> — enable
+        JavaScript to read them here.</p>
+    </noscript>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="section-header reveal">
+        <p class="section-tag">// contact</p>
+        <h2 class="section-title">Let's <span>Talk</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="contact-lead reveal">
+        Open to full-stack work, contract projects and remote collaboration — Angular frontends, Node.js services
+        and IoT integrations.
+      </p>
+      <div class="contact-actions reveal" style="transition-delay:100ms">
+        <a href="mailto:faris.amin@gmail.com?subject=Project%20enquiry" class="btn-primary"
+          style="text-transform:none;letter-spacing:0.5px;">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>faris.amin@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/farisamin/" target="_blank" rel="noopener noreferrer" class="btn-primary"
+          style="border-color:var(--accent3);color:var(--accent3);">
+          <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn
+        </a>
+        <a href="https://github.com/ais100" target="_blank" rel="noopener noreferrer" class="btn-primary"
+          style="border-color:var(--accent2);color:var(--accent2);">
+          <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub
+        </a>
+      </div>
+      <p class="contact-note">Jakarta, Indonesia · open to remote collaboration</p>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
     <div class="footer-logo">F · A · R · I · S</div>
+    <div class="footer-links">
+      <a href="mailto:faris.amin@gmail.com">faris.amin@gmail.com</a>
+      <a href="https://github.com/ais100" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/farisamin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="#projects">Projects</a>
+    </div>
     <p class="footer-text">Full-Stack Developer · Jakarta, Indonesia · © 2026</p>
   </footer>
 
   <!-- Modal -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal" id="modal-box">
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
       <div class="modal-top-bar"></div>
       <div class="modal-header">
         <h3 class="modal-title" id="modal-title"></h3>
-        <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
       </div>
-      <img id="modal-img" class="modal-img" src="" alt="" />
+      <img id="modal-img" class="modal-img" alt="" />
       <div class="modal-body">
         <p class="modal-section-label">Description</p>
         <p class="modal-text" id="modal-desc"></p>
@@ -973,27 +1808,37 @@
   </div>
 
   <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
-    AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // ── Canvas grid / particles ──
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
-    let W, H, particles = [], gridLines = [];
+    const heroSection = document.getElementById('hero');
+    let W = 0, H = 0, dpr = 1;
+    const particles = [];
+    let gridCache = null, gridW = 0, gridH = 0;
+    let running = false, rafId = 0;
 
     function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      // draw in CSS pixels, backed by device pixels
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gridCache = null;
     }
     resize();
-    window.addEventListener('resize', resize);
 
-    // Particles
+    // Particles (viewport coordinates)
     for (let i = 0; i < 70; i++) {
       particles.push({
-        x: Math.random() * 2000,
-        y: Math.random() * 2000,
+        x: Math.random() * W,
+        y: Math.random() * H,
         r: Math.random() * 1.5 + 0.3,
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
@@ -1001,22 +1846,35 @@
       });
     }
 
+    // Grid is painted once into an offscreen canvas, then blitted each frame.
+    function getGrid() {
+      if (gridCache && gridW === W && gridH === H) return gridCache;
+      const off = document.createElement('canvas');
+      off.width = Math.round(W * dpr);
+      off.height = Math.round(H * dpr);
+      const g = off.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.strokeStyle = 'rgba(0,245,255,0.04)';
+      g.lineWidth = 1;
+      const gs = 80;
+      for (let x = 0; x < W; x += gs) {
+        g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+      }
+      for (let y = 0; y < H; y += gs) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      }
+      gridCache = off;
+      gridW = W;
+      gridH = H;
+      return off;
+    }
+
     let mouse = { x: -9999, y: -9999 };
     window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
     function drawCanvas() {
       ctx.clearRect(0, 0, W, H);
-
-      // subtle grid
-      ctx.strokeStyle = 'rgba(0,245,255,0.04)';
-      ctx.lineWidth = 1;
-      const gs = 80;
-      for (let x = 0; x < W; x += gs) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y < H; y += gs) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
+      ctx.drawImage(getGrid(), 0, 0, W, H);
 
       // particles
       particles.forEach(p => {
@@ -1044,28 +1902,104 @@
           }
         });
       });
-      requestAnimationFrame(drawCanvas);
+      rafId = requestAnimationFrame(drawCanvas);
     }
-    drawCanvas();
+
+    function startCanvas() {
+      if (running || reduceMotion.matches) return;
+      running = true;
+      rafId = requestAnimationFrame(drawCanvas);
+    }
+
+    function stopCanvas() {
+      running = false;
+      cancelAnimationFrame(rafId);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      if (reduceMotion.matches) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(getGrid(), 0, 0, W, H);
+      } else {
+        startCanvas();
+      }
+    });
+
+    if (reduceMotion.matches) {
+      // One static frame, no loop.
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(getGrid(), 0, 0, W, H);
+    } else {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => e.isIntersecting ? startCanvas() : stopCanvas());
+      }, { threshold: 0 }).observe(heroSection);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopCanvas(); else startCanvas();
+      });
+      startCanvas();
+    }
+
+    // ── Mobile navigation ──
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    function closeNav() {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    navLinks.addEventListener('click', e => { if (e.target.closest('a')) closeNav(); });
+
+    // ── Scroll reveals (replaces AOS) ──
+    let revealObserver = null;
+
+    if ('IntersectionObserver' in window && !reduceMotion.matches) {
+      revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }
+
+    function observeReveals(root = document) {
+      root.querySelectorAll('.reveal:not(.in)').forEach(el => {
+        if (revealObserver) revealObserver.observe(el);
+        else el.classList.add('in');
+      });
+    }
+
+    observeReveals();
 
     // ── Projects Data ──
     const projects = [
-      { "title": "CISV Indonesia", "image": "image/cisv.webp", "link": "", "description": "A membership and event management system built for national and international student programs.", "technologies": ["Angular 19", "Node.js", "Bootstrap 5"], "challenges": "Working as the sole full-stack developer under tight deadlines and budget constraints, while managing negative stakeholder sentiment left over from a previous vendor's sudden departure.", "lessons_learned": "Working within a unified JavaScript stack—Angular on the frontend and Node.js on the backend—dramatically cut down on context switching, making solo full-stack development far more manageable." },
-      { "title": "Franchise One", "image": "image/franchiseone.png", "link": "https://franchise.one", "description": "Built a Franchise Management System with Angular 17 on the frontend and Node.js powering the backend.", "technologies": ["Angular 17", "Node.js", "HTML 5", "CSS 3", "TypeScript", "MySQL", "Docker", "Git", "Figma"], "challenges": "Keeping pace with fast-moving development cycles and constantly shifting requirements typical of an early-stage startup.", "lessons_learned": "Clear communication between developers and stakeholders turned out to be the deciding factor in keeping the project on track, especially when resources were tight." },
-      { "title": "PT SBI", "image": "image/sbi.webp", "link": "", "description": "Developed a Node.js application that reads serial data from a microcontroller and logs truck driver access through an RFID-based barrier gate.", "technologies": ["Node.js", "HTML 5", "CSS 3", "JavaScript", "MySQL"], "challenges": "Dealing with a remote site location in Cilacap alongside a demanding on-site environment that required strict compliance with safety gear and protocols.", "lessons_learned": "Field projects reinforced just how critical safety regulations are—not as formalities, but as genuine safeguards against real operational risks." },
-      { "title": "Forsumen File Server", "image": "image/forsumen.webp", "link": "", "description": "Set up a file sharing server on Ubuntu Server 22.04 LTS using Samba for internal network access.", "technologies": ["Ubuntu Server 22.04 LTS", "Samba"], "challenges": "Helping a Windows-oriented client team adapt to a Linux-based file server environment while keeping frustration and disruption to a minimum.", "lessons_learned": "Meeting diverse client needs in an unfamiliar environment calls for creative thinking and a flexible approach rather than a one-size-fits-all solution." },
-      { "title": "SIPERAB", "image": "image/siperab.webp", "link": "", "description": "SIPERAB is a budget estimation system developed for the Office of Highways of Tangerang Regency, Banten Province, Indonesia.", "technologies": ["Laravel", "HTML 5", "CSS 3", "JavaScript", "jQuery"], "challenges": "Working within the layered bureaucracy and distinct communication style that comes with collaborating directly with government officials.", "lessons_learned": "Staying adaptable within structured, process-driven environments is key—sometimes the best path forward is working with the flow rather than against it." },
-      { "title": "Darlin Shop of Singapore", "image": "image/darlinshop.webp", "link": "https://darlinshop.sg", "description": "Built an ecommerce website for a Singapore-based client selling imported goods from around the world.", "technologies": ["WordPress", "WooCommerce", "Elementor", "JavaScript", "jQuery"], "challenges": "Keeping scope in check within a WordPress environment prone to feature creep, on top of managing the constant overhead of plugin and core updates.", "lessons_learned": "Focusing on core features and pushing back on unnecessary additions kept the site performant and the user experience clean, even under heavy client demand." },
-      { "title": "Ummah Maternal", "image": "image/ummahmaternal.webp", "link": "https://www.ummahmaternal.com", "description": "Built a community platform for doulas and healthcare practitioners offering services to pregnant women and new mothers in Canada.", "technologies": ["WordPress", "Elementor", "Stripe Payment", "JavaScript", "jQuery"], "challenges": "Coordinating across large international time zone gaps while managing an expanding scope against a limited budget and increasingly demanding requests.", "lessons_learned": "Knowing when to set firm boundaries—and when to step away from a client relationship—is just as important as the technical work itself." },
-      { "title": "Auto Coin Trade", "image": "image/autocointrade.webp", "link": "", "description": "A cryptocurrency futures trading platform that executes automated transactions by processing real-time price feeds over WebSocket.", "technologies": ["Node.js", "WebSocket", "Angular 15", "HTML 5", "CSS 3"], "challenges": "Getting up to speed quickly on the intricacies of crypto trading—market analysis, candlestick patterns, and deciding optimal long/short positions under time pressure.", "lessons_learned": "Even a well-engineered trading algorithm can't fully tame market volatility, which is a humbling reminder of the limits of automation in financial systems." },
-      { "title": "AturToko.id", "image": "image/aturtoko.webp", "link": "https://www.aturtoko.id", "description": "Developed the marketing website for AturToko, a startup offering omnichannel solutions to marketplace sellers including OmniPos, BuatToko, and AturToko+.", "technologies": ["WordPress", "HTML 5", "CSS 3", "Midtrans Payment", "JavaScript", "jQuery"], "challenges": "Working with designers who had little web-specific knowledge made it difficult to translate their ideas into SEO-friendly, performant implementations.", "lessons_learned": "The need to improvise pushed me to sharpen my SEO skills through hands-on collaboration with a dedicated SEO specialist." },
-      { "title": "OmniPos", "image": "image/omnipos.webp", "link": "https://store.aturtoko.id", "description": "OmniPos is AturToko's flagship omnichannel system, unifying multiple marketplaces into a single management dashboard.", "technologies": ["Angular 12", "HTML 5", "CSS 3", "TypeScript"], "challenges": "Integrating with numerous e-commerce platforms, each with its own product structures, order schemas, API rules, and ever-changing endpoints.", "lessons_learned": "Finding common patterns across different systems is what makes scalable features possible—and tough integration challenges often spark the most inventive solutions." },
-      { "title": "AYO SRC", "image": "image/ayosrc.webp", "link": "", "description": "AYO by SRC connects wholesale partners with SRC stores, featuring a Task Sequencing Management module built around gamified task flows.", "technologies": ["Angular 12", "HTML 5", "CSS 3", "D3.js", "TypeScript"], "challenges": "Starting with a vague scope and minimal documentation while simultaneously learning D3.js from scratch within a new team and a highly professional setting.", "lessons_learned": "Methodical problem-solving and logical persistence can close even large knowledge gaps—breaking down unknowns one step at a time is what makes it work." },
-      { "title": "Delikatessa", "image": "image/delikatessa.webp", "link": "", "description": "Built a Warehouse Management System for a meat processing factory, designed for fast and reliable item retrieval in a subzero cold storage environment.", "technologies": ["Angular 4", "Ionic 3", "HTML 5", "CSS 3", "TypeScript"], "challenges": "Handling highly specific and unconventional WMS requirements while navigating disagreements with the backend teammate over development approaches.", "lessons_learned": "Recognizing when client demands have gone beyond sustainable scope—and having the clarity to establish boundaries or walk away—is a skill worth developing early." },
-      { "title": "Pajak Mobile Pemprov DKI", "image": "image/pajakmobile.webp", "link": "", "description": "A mobile app for Jakarta taxpayers to view and manage obligations across property, vehicles, parking, restaurants, and billboard taxes.", "technologies": ["Ionic 3", "Cordova", "JavaScript", "Material Design"], "challenges": "Stepping into an ongoing project mid-development while juggling complex administrative processes and stakeholder expectations in a public sector setting.", "lessons_learned": "Government projects demand strict scope discipline—staying focused on defined deliverables is the most reliable path to timely completion and payment." },
-      { "title": "Mentimun", "image": "image/mentimun.webp", "link": "", "description": "Mentimun Pasar Rakyat is an installment-based marketplace backed by FIF Group, targeting buyers in rural areas of Indonesia.", "technologies": ["Vue.js", "HTML 5", "CSS 3", "JavaScript"], "challenges": "Learning Vue.js shortly after becoming proficient in Angular 2, while simultaneously building my first full marketplace platform from the ground up.", "lessons_learned": "Proficiency in one JavaScript framework makes picking up another much smoother—the mental models transfer more than you'd expect." },
-      { "title": "JTravl", "image": "image/jtravl.webp", "link": "", "description": "JTravl is a corporate travel management system backed by Panorama, used by companies to centralize and streamline their travel arrangements.", "technologies": ["Angular 2", "HTML 5", "CSS 3", "JavaScript"], "challenges": "Adopting Angular in its early days alongside an inexperienced Spring Boot backend team, all while managing excessive overtime with little compensation.", "lessons_learned": "Pushing through a tough project environment builds more than technical skill—it creates resilience and professional connections that last well beyond the project itself." }
+      { "title": "CISV Indonesia", "image": "image/cisv.webp", "link": "", "description": "A membership and event management system for national and international student programs.", "technologies": ["Angular 19", "Node.js", "Bootstrap 5"], "challenges": "Inherited the platform after the previous vendor's abrupt exit, with dates and budget already fixed and stakeholders still absorbing the disruption. Delivered frontend and backend as the sole full-stack developer.", "lessons_learned": "One stack across both sides — Angular on the front, Node.js behind — kept a single developer in one headspace, which is what made solo delivery predictable." },
+      { "title": "Franchise One", "image": "image/franchiseone.webp", "link": "https://franchise.one", "description": "A franchise management system built with Angular 17 on the frontend and Node.js on the backend.", "technologies": ["Angular 17", "Node.js", "HTML 5", "CSS 3", "TypeScript", "MySQL", "Docker", "Git", "Figma"], "challenges": "Kept delivery steady through fast cycles and frequently shifting requirements as an early-stage startup searched for its product.", "lessons_learned": "A written decision log and short review loops with founders kept developers and stakeholders aligned when resources were thin." },
+      { "title": "PT SBI", "image": "image/sbi.webp", "link": "", "description": "A Node.js service that reads serial data from a microcontroller and logs truck drivers passing an RFID barrier gate.", "technologies": ["Node.js", "HTML 5", "CSS 3", "JavaScript", "MySQL"], "challenges": "Deployed on site in remote Cilacap, reading serial data from the gate controller under strict safety-protocol and working-gear requirements.", "lessons_learned": "On field deployments, safety compliance is part of the delivery plan — not an overhead to work around." },
+      { "title": "Forsumen File Server", "image": "image/forsumen.webp", "link": "", "description": "An internal file-sharing server on Ubuntu Server 22.04 LTS, configured with Samba.", "technologies": ["Ubuntu Server 22.04 LTS", "Samba"], "challenges": "Moved a Windows-centric client team onto a Linux file server with as little disruption to their daily work as possible.", "lessons_learned": "Requirements differed team to team, so a flexible, case-by-case configuration served them better than one standard setup." },
+      { "title": "SIPERAB", "image": "image/siperab.webp", "link": "", "description": "A budget estimation system for the Office of Highways of Tangerang Regency, Banten.", "technologies": ["Laravel", "HTML 5", "CSS 3", "JavaScript", "jQuery"], "challenges": "Delivered inside layered government bureaucracy and its formal approval chain, with officials as the day-to-day users.", "lessons_learned": "Adapting to a process-driven environment mattered more than elegance — working with the institutional flow instead of against it." },
+      { "title": "Darlin Shop of Singapore", "image": "image/darlinshop.webp", "link": "https://darlinshop.sg", "description": "An ecommerce site for a Singapore-based client selling imported goods from around the world.", "technologies": ["WordPress", "WooCommerce", "Elementor", "JavaScript", "jQuery"], "challenges": "Held scope in a WordPress/WooCommerce build prone to feature creep, while carrying the ongoing cost of core and plugin updates.", "lessons_learned": "Protecting core features from add-on requests kept the store fast and the maintenance surface small." },
+      { "title": "Ummah Maternal", "image": "image/ummahmaternal.webp", "link": "https://www.ummahmaternal.com", "description": "A community platform for doulas and healthcare practitioners serving pregnant women and new mothers in Canada.", "technologies": ["WordPress", "Elementor", "Stripe Payment", "JavaScript", "jQuery"], "challenges": "Coordinated delivery across a large international time-zone gap while requests expanded against a fixed budget.", "lessons_learned": "Defining boundaries and a change process up front made it possible to close out the engagement cleanly when scope outgrew the budget." },
+      { "title": "Auto Coin Trade", "image": "image/autocointrade.webp", "link": "", "description": "A cryptocurrency futures trading platform that executes automated trades from real-time price feeds over WebSocket.", "technologies": ["Node.js", "WebSocket", "Angular 15", "HTML 5", "CSS 3"], "challenges": "Learned futures trading mechanics — market analysis, candlestick patterns, position sizing — while building the WebSocket price pipeline behind it.", "lessons_learned": "Well-engineered execution can't tame market volatility, which set the honest limits of what the automation could promise." },
+      { "title": "AturToko.id", "image": "image/aturtoko.webp", "link": "https://www.aturtoko.id", "description": "The marketing site for AturToko, a startup selling omnichannel tooling (OmniPos, BuatToko, AturToko+) to marketplace sellers.", "technologies": ["WordPress", "HTML 5", "CSS 3", "Midtrans Payment", "JavaScript", "jQuery"], "challenges": "Turned designer concepts built without web-specific knowledge into an SEO-friendly, performant site.", "lessons_learned": "Working directly with a dedicated SEO specialist made search requirements part of the build instead of a retrofit." },
+      { "title": "OmniPos", "image": "image/omnipos.webp", "link": "https://store.aturtoko.id", "description": "AturToko's omnichannel core, joining multiple marketplaces into one management dashboard.", "technologies": ["Angular 12", "HTML 5", "CSS 3", "TypeScript"], "challenges": "Integrated marketplaces that each carried their own product and order structures, API rules and shifting endpoints.", "lessons_learned": "The integrations had more shared structure than they first showed; naming those patterns is what kept each new marketplace cheap to add." },
+      { "title": "AYO SRC", "image": "image/ayosrc.webp", "link": "", "description": "A system connecting wholesale partners to SRC stores, including a gamified Task Sequencing Management module.", "technologies": ["Angular 12", "HTML 5", "CSS 3", "D3.js", "TypeScript"], "challenges": "Started on an under-defined scope and picked up D3.js from scratch to build the task-sequencing views, in a newly formed team.", "lessons_learned": "Breaking an unclear scope into small verifiable steps is what made the D3 learning curve manageable." },
+      { "title": "Delikatessa", "image": "image/delikatessa.webp", "link": "", "description": "A warehouse management system for a meat processing factory's cold storage, where item lookup has to stay fast.", "technologies": ["Angular 4", "Ionic 3", "HTML 5", "CSS 3", "TypeScript"], "challenges": "Handled highly specific, non-standard WMS requirements for a subzero cold-storage floor while aligning on approach with the backend developer.", "lessons_learned": "Learned to name the point where requirements outrun the agreed scope, and to say so professionally rather than absorb it." },
+      { "title": "Pajak Mobile Pemprov DKI", "image": "image/pajakmobile.webp", "link": "", "description": "A mobile app for Jakarta taxpayers to view obligations across property, vehicles, parking, restaurant and billboard taxes.", "technologies": ["Ionic 3", "Cordova", "JavaScript", "Material Design"], "challenges": "Took over mid-development, with administrative and financial processes already in motion and stakeholders waiting on progress.", "lessons_learned": "On public-sector work, strict scope discipline is what closes a project on time and gets it paid." },
+      { "title": "Mentimun", "image": "image/mentimun.webp", "link": "", "description": "An installment-based marketplace backed by FIF Group, aimed at buyers in rural Indonesia.", "technologies": ["Vue.js", "HTML 5", "CSS 3", "JavaScript"], "challenges": "Built a first marketplace platform in Vue.js immediately after working in Angular 2.", "lessons_learned": "The Angular mental model transferred to Vue — fluency in one framework shortens the next considerably." },
+      { "title": "JTravl", "image": "image/jtravl.webp", "link": "", "description": "A corporate travel management system backed by Panorama, used by companies to organize travel.", "technologies": ["Angular 2", "HTML 5", "CSS 3", "JavaScript"], "challenges": "Adopted Angular at its first release alongside a junior Spring Boot backend team, through an extended overtime stretch.", "lessons_learned": "Seeing a hard delivery through built resilience and the professional connections that outlasted the project." }
     ];
+
 
     // ── Collect all unique techs ──
     // Normalize tech names: strip version numbers and deduplicate
@@ -1085,6 +2019,7 @@
     function animateCounter(id, target, duration = 1500) {
       const el = document.getElementById(id);
       if (!el) return;
+      if (reduceMotion.matches) { el.textContent = target; return; }
       const start = performance.now();
       function step(now) {
         const progress = Math.min((now - start) / duration, 1);
@@ -1107,18 +2042,27 @@
 
     // ── Render project cards ──
     const grid = document.getElementById('projects-grid');
-    projects.forEach((p, i) => {
+    const moreGrid = document.getElementById('more-projects-grid');
+    const moreWrap = document.getElementById('more-projects');
+    const moreToggle = document.getElementById('more-toggle');
+
+    // Six case studies lead; the rest sit behind "show more".
+    const featuredTitles = [
+      'CISV Indonesia', 'Franchise One', 'OmniPos', 'PT SBI', 'SIPERAB', 'Darlin Shop of Singapore'
+    ];
+
+    function renderCard(p, i) {
       const hasLink = p.link && p.link.length > 0;
       const card = document.createElement('div');
       card.className = 'project-card';
-      card.setAttribute('data-aos', 'fade-up');
-      card.setAttribute('data-aos-delay', (i % 3) * 100);
+      card.classList.add('reveal');
+      if (i % 3) card.style.transitionDelay = ((i % 3) * 100) + 'ms';
+      card.tabIndex = 0;
       card.innerHTML = `
       <div class="card-img-wrap">
-        <img src="${p.image}" alt="${p.title}" loading="lazy"/>
+        <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async"/>
         <div class="card-img-overlay"></div>
-        <span class="card-img-num">${String(i + 1).padStart(2, '0')}</span>
-        ${hasLink ? '<span class="card-live-badge">Live</span>' : ''}
+        ${hasLink ? '<span class="card-live-badge">Live</span>' : '<span class="card-live-badge card-live-badge--muted">Case study</span>'}
       </div>
       <div class="card-body">
         <h3 class="card-title">${p.title}</h3>
@@ -1129,45 +2073,166 @@
         </div>
         <div class="card-footer">
           ${hasLink
-          ? `<a class="card-link" href="${p.link}" target="_blank">Visit <i class="fas fa-arrow-right"></i></a>`
-          : `<span style="color:var(--muted);font-size:0.8rem;letter-spacing:1px;">Private</span>`
+          ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener noreferrer">Visit <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>`
+          : `<span style="color:var(--muted);font-size:0.8rem;letter-spacing:1px;">No public link</span>`
         }
-          <button class="card-detail-btn" onclick="openModal(${i})">Details <i class="fas fa-chevron-right"></i></button>
+          <button class="card-detail-btn" type="button">Details <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>
         </div>
       </div>
     `;
-      grid.appendChild(card);
+
+      // The whole card opens the detail view (the cursor already promises it).
+      card.addEventListener('click', e => {
+        if (e.target.closest('a, button')) return;
+        openModal(i);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(i);
+        }
+      });
+
+      (featuredTitles.includes(p.title) ? grid : moreGrid).appendChild(card);
+    }
+
+    projects.forEach((p, i) => renderCard(p, i));
+    observeReveals(grid);
+
+    moreToggle.addEventListener('click', () => {
+      const open = moreWrap.classList.toggle('open');
+      moreToggle.setAttribute('aria-expanded', String(open));
+      moreToggle.querySelector('.more-toggle-label').textContent = open
+        ? 'Show fewer projects'
+        : 'Show ' + moreGrid.children.length + ' more projects';
+      if (open) observeReveals(moreGrid);
     });
 
+    // ── Case studies (data lives in case-studies.json) ──
+    const csList = document.getElementById('case-studies-list');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    function renderCaseStudy(cs, i) {
+      const article = document.createElement('article');
+      article.className = 'case-study reveal';
+      article.style.transitionDelay = (i % 2 ? 150 : 100) + 'ms';
+
+      const cols = [
+        ['Context', cs.context],
+        ['The hard part', cs.hard_part],
+        ['What it taught', cs.taught]
+      ].map(([label, text]) => `
+        <div>
+          <p class="case-study-label">${label}</p>
+          <p class="case-study-text">${esc(text)}</p>
+        </div>`).join('');
+
+      article.innerHTML = `
+      <p class="case-study-eyebrow">${esc(cs.eyebrow)}</p>
+      <h3 class="case-study-title">${esc(cs.title)}</h3>
+      <div class="case-study-grid">${cols}</div>
+      <div class="case-study-foot">
+        <div class="card-tags" style="margin-bottom:0;">
+          ${(cs.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+        </div>
+        ${cs.project
+          ? '<button class="card-detail-btn" type="button">Full project notes <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg></button>'
+          : ''}
+      </div>`;
+
+      // Optional: entries with a "project" title link to that project's detail view.
+      const btn = article.querySelector('.card-detail-btn');
+      if (btn) btn.addEventListener('click', () => openModalByTitle(cs.project));
+
+      csList.appendChild(article);
+    }
+
+    fetch('case-studies.json')
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(data => {
+        data.forEach(renderCaseStudy);
+        observeReveals(csList);
+      })
+      .catch(err => {
+        console.error('Case studies failed to load', err);
+        csList.innerHTML = '<p class="case-study-text">Case studies could not load. See ' +
+          '<a href="case-studies.json" style="color:var(--accent);">case-studies.json</a>.</p>';
+      });
+
     // ── Modal ──
+    const overlay = document.getElementById('modal-overlay');
+    const modalBox = document.getElementById('modal-box');
+    const modalImg = document.getElementById('modal-img');
+    const focusableSelector = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    let lastFocused = null;
+
+    function openModalByTitle(title) {
+      const i = projects.findIndex(p => p.title === title);
+      if (i !== -1) openModal(i);
+    }
+
     function openModal(i) {
       const p = projects[i];
+      lastFocused = document.activeElement;
+
       document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-img').src = p.image;
-      document.getElementById('modal-img').alt = p.title;
+      modalImg.src = p.image;
+      modalImg.alt = p.title;
       document.getElementById('modal-desc').textContent = p.description;
       document.getElementById('modal-challenges').textContent = p.challenges;
       document.getElementById('modal-lessons').textContent = p.lessons_learned;
-      const tagsEl = document.getElementById('modal-tags');
-      tagsEl.innerHTML = [...new Set(p.technologies.map(normalizeTech))].map(t => `<span class="tag">${t}</span>`).join('');
+      document.getElementById('modal-tags').innerHTML =
+        [...new Set(p.technologies.map(normalizeTech))].map(t => `<span class="tag">${t}</span>`).join('');
+
       const linkWrap = document.getElementById('modal-link-wrap');
       linkWrap.innerHTML = p.link
-        ? `<a href="${p.link}" target="_blank" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;">
-           <i class="fas fa-external-link-alt"></i> Visit Live Site
+        ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;">
+           <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>Visit Live Site
          </a>`
         : '';
-      document.getElementById('modal-overlay').classList.add('open');
+
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      modalBox.scrollTop = 0;
+      modalBox.focus();
     }
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-    document.getElementById('modal-overlay').addEventListener('click', e => {
-      if (e.target === document.getElementById('modal-overlay')) closeModal();
-    });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
     function closeModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
+      if (!overlay.classList.contains('open')) return;
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     }
+
+    // Keep keyboard focus inside the open dialog.
+    modalBox.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const items = [...modalBox.querySelectorAll(focusableSelector)];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === modalBox)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) closeNav();
+    });
   </script>
 </body>
 

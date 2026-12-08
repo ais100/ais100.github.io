@@ -1,0 +1,92 @@
+[
+  {
+    "eyebrow": "CISV Indonesia · Sole full-stack developer",
+    "title": "Taking over a membership platform after a vendor walkout",
+    "context": "Membership and event management for national and international student programs, built on Angular 19, Node.js and Bootstrap 5.",
+    "hard_part": "Taking the whole stack alone under fixed deadlines and a limited budget, while stakeholders were still absorbing a previous vendor's sudden departure.",
+    "taught": "One language across frontend and backend removed context switching — the difference between solo delivery that works and solo delivery that stalls.",
+    "tags": ["Angular", "Node.js", "Bootstrap"],
+    "project": "CISV Indonesia"
+  },
+  {
+    "eyebrow": "OmniPos · AturToko",
+    "title": "One dashboard for marketplaces that share nothing",
+    "context": "AturToko's omnichannel core, joining multiple marketplaces into a single dashboard, built in Angular 12 and TypeScript.",
+    "hard_part": "Every marketplace carried its own product and order structures, its own API rules, and endpoints that kept changing.",
+    "taught": "Finding the shared patterns underneath unlike systems is what makes features scale instead of multiplying with every integration.",
+    "tags": ["Angular", "TypeScript"],
+    "project": "OmniPos"
+  },
+  {
+    "eyebrow": "PT Jeil Fajar Indonesia · ERP System Analyst & Implementor",
+    "title": "An open-source ERP that had to fit the factory floor",
+    "context": "Manufacturing moving onto iDempiere across the whole commercial chain — purchasing, sales, the money flow behind both, and manufacturing — with the data migration included in the job.",
+    "hard_part": "Each area works alone; the work was making them one chain. A purchase order had to reach stock, a sales order delivery and invoicing, and manufacturing orders draw on the same inventory the commercial side was counting — mapped end to end before any configuration, with history migrated that had to agree with numbers people had used for years.",
+    "taught": "Configuration is the easy half. The implementation is the process mapping, the master data, and the people who have to trust the numbers.",
+    "tags": ["iDempiere", "ERP", "Data migration", "Manufacturing"]
+  },
+  {
+    "eyebrow": "PT Plasticolor Eka Perkasa · ERP Implementation",
+    "title": "Every configuration choice is a process decision",
+    "context": "Epicor iScala in a manufacturing business, covering purchasing, sales and finance, with the history migrated from the system it replaced.",
+    "hard_part": "Standard modules rarely match a plant's exceptions one for one. The work was deciding which were worth configuring, which were worth changing the process for, and documenting that so it survived staff turnover.",
+    "taught": "Configuration decisions are process decisions. Writing them down is what makes an implementation auditable months later, when the person who asked for the change has moved on.",
+    "tags": ["Epicor iScala", "ERP", "Data migration"]
+  },
+  {
+    "eyebrow": "Al-Fauzan Hospital · SIMRS owner",
+    "title": "A hospital system where a stalled queue is a clinical problem",
+    "context": "Day-to-day owner of the hospital information system (SIMRS) across its full scope — registration and queues through to clinical and billing records and the reporting the hospital runs on.",
+    "hard_part": "Every link in that chain is someone's working day. Staff have no spare hours for training, and a stopped queue is not an inconvenience — so changes were tested against live patient flow and shipped without taking the system down.",
+    "taught": "In healthcare, reliability and a fast rollback beat new features. The system is judged at 8am by whether the queue keeps moving.",
+    "tags": ["SIMRS", "Healthcare", "System ownership"]
+  },
+  {
+    "eyebrow": "Persahabatan Hospital · Network implementation",
+    "title": "Connectivity across a building that never closes",
+    "context": "Internet connectivity that had to stay available across every building of the hospital — not one ward or one office.",
+    "hard_part": "Availability across the whole estate means every cutover is a hospital-wide risk: no department loses connectivity mid-shift, no clinician loses records access during a planned change, and the buildings easiest to leave for later still have to be covered.",
+    "taught": "Infrastructure is scheduling as much as engineering. \"Available\" means available in the furthest building, not the one next to the server room.",
+    "tags": ["Networking", "Infrastructure", "Healthcare"]
+  },
+  {
+    "eyebrow": "IMCare · System Analyst",
+    "title": "Analysis where the business rules are the product",
+    "context": "System analyst at a third-party insurance administrator, producing the PRDs and BRDs that defined what got built — and, where the build team needed it, the SRDs that made them implementable.",
+    "hard_part": "A PRD says what the product must do for the business; a BRD says how the business actually works when a claim reaches the counter. Keeping those two honest against each other, then precise enough that a developer could not read two meanings into one rule.",
+    "taught": "Write the rule down before the code. Ambiguity in a benefit table becomes an argument with a patient later.",
+    "tags": ["PRD", "BRD", "SRD", "Insurance"]
+  },
+  {
+    "eyebrow": "PT SBI · Field deployment",
+    "title": "Software that had to work on a site, not a laptop",
+    "context": "A Node.js service reading serial data from the gate controller at an RFID barrier, logging every truck driver that passes. Deployed on site in remote Cilacap.",
+    "hard_part": "Nothing about the deployment was abstract. The service had to read from hardware it did not control, survive a connection that could drop without anyone noticing, and be commissioned under the site's safety protocols and working-gear rules — which are part of the schedule, not paperwork around it.",
+    "taught": "On field deployments, safety compliance is part of the delivery plan. The code is the smallest part of the job when the machine is two hours from the nearest spare part.",
+    "tags": ["Node.js", "Serial / RFID", "On-site deployment"]
+  },
+  {
+    "eyebrow": "Auto Coin Trade · Full-stack",
+    "title": "An automated trader is only as honest as its limits",
+    "context": "A cryptocurrency futures platform executing automated trades from real-time price feeds over WebSocket, with an Angular 15 front end on top.",
+    "hard_part": "Futures trading mechanics had to be learned properly — market analysis, candlestick patterns, position sizing — before the WebSocket pipeline behind it meant anything. A feed that lags or drops does not produce a wrong screen; it produces a wrong trade.",
+    "taught": "Well-engineered execution cannot tame market volatility. The honest deliverable is a system that states what it can and cannot promise, not one that implies it can predict.",
+    "tags": ["Angular", "Node.js", "WebSocket"]
+  },
+  {
+    "eyebrow": "Delikatessa · Warehouse management",
+    "title": "Requirements that outran the scope, on a subzero floor",
+    "context": "Warehouse management for a meat processing factory's cold storage, built in Angular 4 and Ionic 3, where item lookup has to stay fast for people working in freezing conditions.",
+    "hard_part": "The requirements were genuinely non-standard, and the people using them were not going to stand around waiting for a screen to load. Every extra \"while you're in there\" request had to be weighed against the agreed scope, with a backend developer waiting on the same decisions.",
+    "taught": "Naming the point where requirements outrun the agreed scope, and saying so professionally, is part of the work rather than a conflict with it.",
+    "tags": ["Angular", "Ionic", "WMS"]
+  },
+  {
+    "eyebrow": "Pajak Mobile Pemprov DKI · Mobile",
+    "title": "Joining a project already in motion",
+    "context": "A mobile app for Jakarta taxpayers to view obligations across property, vehicle, parking, restaurant and billboard taxes, built with Ionic 3 and Cordova.",
+    "hard_part": "Taking over mid-development, after administrative and financial processes were already running and stakeholders were waiting on visible progress. Every scope change carries a cost that has to be raised early, not absorbed quietly.",
+    "taught": "In public-sector work, scope discipline is what closes a project on time. The technical decisions were the simple half; the process around them was not.",
+    "tags": ["Ionic", "Cordova", "Public sector"]
+  }
+]

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Faris Amin</title>
+  <meta name="description" content="This page doesn't exist. Head back to Faris Amin's portfolio." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030712'/%3E%3Ctext x='32' y='46' font-family='monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%2300f5ff'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030712;
+      --accent: #00f5ff;
+      --accent2: #7c3aed;
+      --text: #e2e8f0;
+      --muted: #7d8ba3;
+      --border: rgba(0, 245, 255, 0.15);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .code {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(5rem, 22vw, 11rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tag {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin-top: 1.5rem;
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      font-weight: 700;
+    }
+
+    p {
+      max-width: 460px;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.7rem 2rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    .btn--ghost {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    .btn--ghost:hover,
+    .btn--ghost:focus-visible {
+      background: var(--accent2);
+      color: var(--bg);
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <p class="code">404</p>
+  <p class="tag">// signal lost</p>
+  <h1>This page doesn't exist</h1>
+  <p>The link may be outdated, or the URL was mistyped. Everything worth reading is still on the main page.</p>
+
+  <div class="actions">
+    <a class="btn" href="/">Back to portfolio</a>
+    <a class="btn btn--ghost" href="/#projects">See the work</a>
+  </div>
+
+  <footer>
+    Faris Amin · <a href="mailto:faris.amin@gmail.com">faris.amin@gmail.com</a>
+  </footer>
+</body>
+
+</html>
